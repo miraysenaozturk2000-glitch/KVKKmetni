@@ -99,7 +99,8 @@ pdfIndirBtn.addEventListener('click', function() {
     const formattedDate = new Date(tarih).toLocaleDateString('tr-TR');
 
     // PDF'e dahil edilecek HTML içeriğini hazırlama
-    const pdfContent = document.querySelector('.container').cloneNode(true);
+    // Klonlama yerine doğrudan DOM elemanını kullanıyoruz.
+    const pdfContent = document.querySelector('.container');
     
     // Form alanlarını statik metinlerle değiştir
     const isciBilgiDiv = pdfContent.querySelector('.isci-bilgi');
@@ -181,7 +182,7 @@ pdfIndirBtn.addEventListener('click', function() {
         pdfIndirBtn.disabled = false;
     }).catch(error => {
         console.error('PDF oluşturulurken bir hata oluştu:', error);
-        hataMesaji.textContent = 'PDF oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.';
+        hataMesaji.textContent = 'PDF oluşturulurken bir hata oluştu. Lütfen tüm alanları doldurduğunuzdan ve tarayıcınızın güncel olduğundan emin olun.';
         hataMesaji.style.display = 'block';
         pdfIndirBtn.textContent = 'Onaylı Sözleşmeyi PDF Olarak İndir';
         pdfIndirBtn.disabled = false;
