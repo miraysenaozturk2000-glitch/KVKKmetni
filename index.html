@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Verilerin Korunması Sözleşmesi Onay Formu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>KİŞİSEL VERİLERİN KORUNMASI SÖZLEŞMESİ</h1>
+            <p class="onay-formatu">Onay formu</p>
+        </header>
+
+        <section class="taraflar">
+            <h2>TARAFLAR</h2>
+            <div class="taraf-bilgi">
+                <h3>İŞVEREN</h3>
+                <p><strong>Unvan:</strong> BURAY DEMİRYOLU İNŞAAT A.Ş.</p>
+                <p><strong>Adresi:</strong> Ahlatlıbel Mah. 1902. Sok. NO: 43 ÇANKAYA / ANKARA</p>
+            </div>
+            <div class="taraf-bilgi isci-bilgi">
+                <h3>İŞÇİ (Doldurulması Gereken Bilgiler)</h3>
+                <form id="isci-form">
+                    <label for="tarih">Sözleşme Tarihi:</label>
+                    <input type="date" id="tarih" name="tarih" required>
+
+                    <label for="adSoyad">Adı Soyadı:</label>
+                    <input type="text" id="adSoyad" name="adSoyad" required>
+                    
+                    <label for="tcKimlik">T.C. Kimlik No:</label>
+                    <input type="text" id="tcKimlik" name="tcKimlik" pattern="[0-9]{11}" maxlength="11" required>
+                    
+                    <label for="adres">Adresi:</label>
+                    <input type="text" id="adres" name="adres" required>
+                </form>
+                <p class="isci-anma">(Bundan böyle “İŞÇİ” olarak anılacaktır.)</p>
+            </div>
+        </section>
+
+        <section class="sozlesme-konusu">
+            <h2>SÖZLEŞMENİN KONUSU</h2>
+            <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) gereğince kişisel verilerin otomatik veya otomatik olmayan yollarla kaydedilmesi, işlenmesi, tasniflenmesi, açıklanması, aktarılması, anonim hâle getirilmesi ve devredilmesine ilişkin usul ve esasları düzenler.</p>
+        </section>
+
+        <section class="maddeler" id="maddeler-section">
+            <h2>MADDELER</h2>
+
+            <!-- Madde 1 -->
+            <div class="madde" data-madde="1">
+                <h3>Madde 1</h3>
+                <p><span id="madde1-tarih">…/…/……</span> tarihinde İŞVEREN’in BURAY DEMİRYOLU İNŞAAT A.Ş. işyerinde çalışmaya başlayan İŞÇİ; SGK, Maliye ve diğer kamu kurum/kuruluşlarınca talep edilen belgelerde yer alan bilgilerin doldurulması amacıyla kimlik kartında yer alan verilerini kendi özgür iradesi ve açık rızasıyla İŞVEREN’e vermiştir.</p>
+                <button class="onay-btn" data-madde="1">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 2 -->
+            <div class="madde" data-madde="2">
+                <h3>Madde 2</h3>
+                <p>İŞÇİ aşağıdaki kişisel verilerini kanuni amaçlar doğrultusunda kendi özgür iradesi ve açık rızasıyla İŞVEREN’e vermiştir:</p>
+                <ul>
+                    <li>Özgeçmiş (CV)</li>
+                    <li>T.C. kimlik numarası</li>
+                    <li>Cep telefonu numarası</li>
+                    <li>E-posta adresi</li>
+                    <li>Adres bilgileri</li>
+                    <li>Aile bilgileri</li>
+                    <li>Eğitim durumu</li>
+                    <li>Sabıka kaydı</li>
+                    <li>Banka hesap numaraları</li>
+                    <li>Sosyal güvenlik bilgileri</li>
+                    <li>Ehliyet bilgileri</li>
+                    <li>Fotoğraf</li>
+                    <li>Engellilik/rapor/icra/nafaka vb. durumlar</li>
+                    <li>COVID-19 verileri</li>
+                    <li>PCR test sonuçları</li>
+                </ul>
+                <button class="onay-btn" data-madde="2">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 3 -->
+            <div class="madde" data-madde="3">
+                <h3>Madde 3</h3>
+                <p>İŞÇİ, işin gerekleri kapsamında kamu kurum ve kuruluşlarınca şimdi veya ileride talep edilebilecek diğer özel bilgileri de kendi özgür iradesi ve açık rızasıyla İŞVEREN’e sağlayacaktır. Verilerin doğruluğu ve güncelliğinden İŞÇİ sorumludur.</p>
+                <button class="onay-btn" data-madde="3">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 4 -->
+            <div class="madde" data-madde="4">
+                <h3>Madde 4</h3>
+                <p>İŞÇİ, kişisel verilerinde sonradan meydana gelecek değişiklikleri kendi özgür iradesi ve açık rızasıyla İŞVEREN’e bildirecektir. Verilerin doğruluğu ve güncelliğinden İŞÇİ sorumludur.</p>
+                <button class="onay-btn" data-madde="4">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 5 -->
+            <div class="madde" data-madde="5">
+                <h3>Madde 5</h3>
+                <p>İŞVEREN, İŞÇİ’ye ait özel nitelikli kişisel verileri (ırk, etnik köken, siyasi düşünce, felsefi inanç, din/mezhep veya diğer inançlar, kılık-kıyafet, dernek/vakıf/sendika üyeliği, sağlık, cinsel hayat, sabıka kaydı, güvenlik tedbirleri, biyometrik ve genetik veriler vb.) üçüncü kişilerle paylaşmayacaktır. Bu veriler ancak İŞÇİ’nin açık rızası alınmak suretiyle, otomatik veya otomatik olmayan yollarla işlenebilir.</p>
+                <button class="onay-btn" data-madde="5">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 6 -->
+            <div class="madde" data-madde="6">
+                <h3>Madde 6</h3>
+                <p>İŞVEREN, işbu sözleşmede sayılan kişisel verileri yalnızca aşağıdaki kişi ve kurumlarla paylaşabilir/işleyebilir:</p>
+                <ul>
+                    <li>Veri Sorumlusu</li>
+                    <li>SGK yetkilileri</li>
+                    <li>Maliye yetkilileri</li>
+                    <li>T.C. Aile, Çalışma ve Sosyal Hizmetler Bakanlığı yetkilileri</li>
+                    <li>T.C. Hazine ve Maliye Bakanlığı yetkilileri</li>
+                    <li>TÜİK yetkilileri</li>
+                    <li>Kamu kurum ve kuruluşları yetkilileri</li>
+                    <li>Teknokent firması yetkilileri</li>
+                    <li>BES (Bireysel Emeklilik) firmaları</li>
+                    <li>İŞVEREN’in insan kaynakları yetkilileri</li>
+                    <li>İŞVEREN’in muhasebe işlerine bakan meslek mensupları</li>
+                </ul>
+                <p>Bunların dışındaki üçüncü kişilere verilmeyecek ve işlenmeyecektir.</p>
+                <button class="onay-btn" data-madde="6">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 7 -->
+            <div class="madde" data-madde="7">
+                <h3>Madde 7</h3>
+                <p>İŞVEREN; İŞÇİ’ye ait verileri şu ortamlarda bulundurabilir, depolayabilir ve işleyebilir:</p>
+                <ul>
+                    <li>Kağıt ortamı</li>
+                    <li>Elektronik ortam</li>
+                    <li>Elektronik araçlar (hard disk, flash bellek, CD, DVD vb.)</li>
+                    <li>Sanal ortamlar (internet, bulut sistemleri)</li>
+                </ul>
+                <button class="onay-btn" data-madde="7">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 8 -->
+            <div class="madde" data-madde="8">
+                <h3>Madde 8</h3>
+                <p>İŞVEREN; İŞÇİ’ye ait verilerin güvenli ortamlarda saklanması için idari, teknik ve hukuki önlemleri alacaktır. Verilerin üçüncü kişilerce ele geçirilmesinden de sorumludur. İŞÇİ’ye ait kişisel veriler hukuka uygun ve meşru amaçlar doğrultusunda işlenecek; İŞÇİ’nin aleyhine haksızlığa yol açacak şekilde kullanılmayacaktır.</p>
+                <button class="onay-btn" data-madde="8">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 9 -->
+            <div class="madde" data-madde="9">
+                <h3>Madde 9</h3>
+                <p>İŞÇİ’ye ait tüm veriler, ilgili mevzuatta öngörülen saklama süreleri dolduktan sonra İŞVEREN tarafından kağıt, elektronik ve sanal ortamlardan geri döndürülemeyecek şekilde silinecek/yok edilecektir.</p>
+                <button class="onay-btn" data-madde="9">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 10 -->
+            <div class="madde" data-madde="10">
+                <h3>Madde 10</h3>
+                <p>İŞÇİ, işbu sözleşmede yazılı tüm maddelerin okunduğunu, anlaşıldığını ve kendisine bilgilendirme yapıldığını kabul eder. Kişisel verilerinin otomatik/otomatik olmayan yollarla kaydedilmesine, işlenmesine, tasniflenmesine, açıklanmasına, aktarılmasına, anonimleştirilmesine ve devredilmesine özgür iradesiyle ve açık rızasıyla onay verir.</p>
+                <button class="onay-btn" data-madde="10">ONAYLIYORUM</button>
+            </div>
+
+            <!-- Madde 11 -->
+            <div class="madde" data-madde="11">
+                <h3>Madde 11</h3>
+                <p>İşbu sözleşme <span id="madde11-tarih">…../…../……</span> tarihinde imza altına alınmış olup 11 (on bir) maddeden oluşmaktadır.</p>
+                <p class="imza-metni">“İşbu sözleşmede geçen kişisel verilerimi, işlenmek üzere kendi özgür irademle ve açık rızamla verdiğimi kabul ederim.”</p>
+                <button class="onay-btn" data-madde="11">ONAYLIYORUM</button>
+            </div>
+        </section>
+
+        <section class="imza-alani">
+            <div class="imza-satiri">
+                <div class="imza-kutusu">
+                    <p><strong>İŞVEREN – Tarafından İmzalanmıştır</strong></p>
+                    <div class="imza-yeri">BURAY DEMİRYOLU İNŞAAT A.Ş.</div>
+                </div>
+                <div class="imza-kutusu">
+                    <p><strong>İŞÇİ – İmza (Okudum, anladım. Onaylıyorum)</strong></p>
+                    <div class="imza-yeri" id="isci-imza-yeri"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button id="pdf-indir-btn" disabled>Onaylı Sözleşmeyi PDF Olarak İndir</button>
+            <p id="hata-mesaji" class="hata-mesaji" style="display: none;">Lütfen tüm alanları doldurun ve tüm maddeleri onaylayın.</p>
+        </section>
+
+    </div>
+    <script src="animations.js"></script>
+</body>
+</html>
